@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101925">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Dice Siege — v0.15</title>
+<title>Dice Siege — v0.16</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#101925;overflow:hidden;overscroll-behavior:none;font-family:Arial,sans-serif;color:white}body{display:flex;justify-content:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);height:100dvh}#wrap{height:100%;width:min(100%,66.67dvh);position:relative}canvas{width:100%;height:100%;touch-action:none;display:block;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#load,#rotate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#101925;text-align:center;padding:24px;z-index:5}#rotate{display:none;z-index:6}button{min-height:48px;padding:12px 22px;border:0;border-radius:8px;background:#62c7ff;color:#101925;font-size:16px;font-weight:bold;cursor:pointer}#progress{color:#c3d1e2}small{line-height:1.5;max-width:340px;color:#c3d1e2}@media(orientation:landscape) and (max-height:600px){#rotate{display:flex}}
 </style>
@@ -17,9 +17,9 @@
 <div id="rotate"><strong>Поверни телефон вертикально</strong></div>
 <script>
 const canvas=document.getElementById('unity-canvas'),status=document.getElementById('progress');
-const script=document.createElement('script');script.src='Build/DiceSiegeBotWeb.loader.js';
+const script=document.createElement('script');script.src='Build-v016/DiceSiegeBotWeb.loader.js';
 script.onload=()=>createUnityInstance(canvas,{
-dataUrl:'Build/DiceSiegeBotWeb.data.unityweb',frameworkUrl:'Build/DiceSiegeBotWeb.framework.js.unityweb',codeUrl:'Build/DiceSiegeBotWeb.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'FeelingsLab',productName:'Dice Siege',productVersion:'0.15-ricochet',devicePixelRatio:window.devicePixelRatio||1
+dataUrl:'Build-v016/DiceSiegeBotWeb.data.unityweb',frameworkUrl:'Build-v016/DiceSiegeBotWeb.framework.js.unityweb',codeUrl:'Build-v016/DiceSiegeBotWeb.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'FeelingsLab',productName:'Dice Siege',productVersion:'0.16-dice-faces',devicePixelRatio:window.devicePixelRatio||1
 },p=>status.textContent='Загрузка '+Math.round(p*100)+'%').then(instance=>{
 document.getElementById('load').remove();
 canvas.focus();
