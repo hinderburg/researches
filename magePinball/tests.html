@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mage Pinball — tests &amp; autoplay</title>
+<style>
+  body { font: 14px/1.45 system-ui, sans-serif; background: #0d0b1a; color: #e3defa; margin: 16px; }
+  h1 { font-size: 18px; } h2 { font-size: 15px; margin-top: 22px; }
+  .ok { color: #7be08a; } .fail { color: #ff7a7a; font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  td, th { border: 1px solid #2c2852; padding: 3px 8px; text-align: right; }
+  th { background: #1b1838; } td:first-child, th:first-child { text-align: left; }
+  button { font: inherit; padding: 6px 12px; margin-right: 8px; }
+</style>
+</head>
+<body>
+<h1>Mage Pinball — rule tests &amp; bot-vs-bot autoplay</h1>
+<div id="tests"></div>
+<h2>Autoplay (normal blue bot vs easy / normal / hard red bot, P1 and P2)</h2>
+<p>
+  <button id="run">Run matrix</button>
+  <label>matches per cell <input id="n" type="number" value="4" min="1" max="50" style="width:56px"></label>
+</p>
+<div id="auto"></div>
+<script src="js/config.js?b=0.1.0-1797250389"></script>
+<script src="js/geom.js?b=0.1.0-1797250389"></script>
+<script src="js/sim.js?b=0.1.0-1797250389"></script>
+<script src="js/shape.js?b=0.1.0-1797250389"></script>
+<script src="js/bot.js?b=0.1.0-1797250389"></script>
+<script src="js/view.js?b=0.1.0-1797250389"></script>
+<script src="js/tests.js?b=0.1.0-1797250389"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<title>Mage Pinball — Arcane Architect prototype</title>
+<link rel="stylesheet" href="css/style.css?b=0.1.0-1797250389">
+</head>
+<body>
+<div id="app" class="mode-menu">
+  <canvas id="cv"></canvas>
+
+  <div id="hudTop" class="hud">
+    <button id="btnPause" class="icon" aria-label="Pause">❚❚</button>
+    <div id="topMid">
+      <div id="timer">2:00</div>
+      <div id="score"><span id="hpBlue" class="pips blue"></span><span class="vs">vs</span><span id="hpRed" class="pips red"></span></div>
+      <div id="sbx">
+        <button id="orbMinus" aria-label="Fewer orbs">−</button><span id="orbCount">1 orb</span><button id="orbPlus" aria-label="More orbs">+</button>
+        <button id="btnReset">Reset</button>
+      </div>
+    </div>
+    <button id="btnCam" class="icon" aria-label="Camera">◎</button>
+  </div>
+
+  <div id="hudBot" class="hud">
+    <div id="row1">
+      <div id="mana" title="Mana"><div id="manaFill"></div><div id="manaCost"></div><div id="manaTicks"></div><span id="manaNum">5</span></div>
+      <div id="slots"></div>
+    </div>
+    <div id="row2">
+      <div id="tools">
+        <button data-tool="line" class="tool"><i>／</i>Line</button>
+        <button data-tool="circle" class="tool"><i>◯</i>Circle</button>
+        <button data-tool="auto" class="tool"><i>✎</i>By shape</button>
+      </div>
+    </div>
+    <div id="cancelZone">✕ release here to cancel — no mana spent</div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1>MAGE PINBALL</h1>
+      <div class="sub">Arcane Architect · research prototype <span class="ver"></span></div>
+      <button class="big" data-start="sandbox"><b>P0 · Sandbox</b><span>Draw, bounce, experiment. No opponent, no mana.</span></button>
+      <button class="big" data-start="p1"><b>P1 · Crystal Duel</b><span>Lines only vs a bot. Break the red crystal, guard yours.</span></button>
+      <button class="big" data-start="p2"><b>P2 · Capture &amp; Release</b><span>Lines + a capture circle that holds an orb and fires it.</span></button>
+      <div class="opts">
+        <div class="opt"><label>Camera</label><div class="seg" data-opt="cam"><button data-v="fp">First-person</button><button data-v="high">High</button><button data-v="top">Top</button></div></div>
+        <div class="opt"><label>Bot</label><div class="seg" data-opt="level"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div></div>
+        <div class="opt"><label>Sound</label><div class="seg" data-opt="sound"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
+      </div>
+      <details>
+        <summary>How to play</summary>
+        <ul>
+          <li>Drag a finger on your <b class="blue">blue</b> half: a glowing trail. Release — it materialises.</li>
+          <li><b>Line</b> — a mirror; orbs bounce off it. Its bent shape is kept (up to 4 segments).</li>
+          <li><b>Circle</b> — catches one orb, holds it 2.5 s, refills its charge and fires it along the arrow. Drag away from the centre to aim (By shape: draw a loop, then a tail).</li>
+          <li>Any orb hurts the crystal it touches — even your own. Colour only shows who touched it last.</li>
+          <li>Mana: 10 max, +1/s. A line costs 1 per 2 units of length, a circle 4. Up to 3 constructs; each lives 8 s.</li>
+          <li>Changed your mind? Drag into the bottom bar and release — free.</li>
+          <li>The dashed path shows where an orb goes after it meets the shape you are drawing.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2>Paused</h2>
+      <button class="mid" id="btnResume">Resume</button>
+      <button class="mid" id="btnRestart">Restart</button>
+      <button class="mid" id="btnMenu">Menu</button>
+      <div class="opts">
+        <div class="opt"><label>Camera</label><div class="seg" data-opt="cam"><button data-v="fp">First-person</button><button data-v="high">High</button><button data-v="top">Top</button></div></div>
+        <div class="opt"><label>Sound</label><div class="seg" data-opt="sound"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="panel">
+      <h2 id="endTitle">Victory</h2>
+      <div id="endReason" class="sub"></div>
+      <table id="endStats"></table>
+      <button class="mid" id="btnRematch">Rematch</button>
+      <button class="mid" id="btnEndMenu">Menu</button>
+      <button class="small" id="btnCopy">Copy match stats (JSON)</button>
+    </div>
+  </div>
+</div>
+<script>var MP_BUILD = '0.1.0-1797250389';</script>
+<script src="js/config.js?b=0.1.0-1797250389"></script>
+<script src="js/geom.js?b=0.1.0-1797250389"></script>
+<script src="js/sim.js?b=0.1.0-1797250389"></script>
+<script src="js/shape.js?b=0.1.0-1797250389"></script>
+<script src="js/bot.js?b=0.1.0-1797250389"></script>
+<script src="js/view.js?b=0.1.0-1797250389"></script>
+<script src="js/audio.js?b=0.1.0-1797250389"></script>
+<script src="js/main.js?b=0.1.0-1797250389"></script>
+</body>
+</html>
