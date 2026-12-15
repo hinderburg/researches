@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0e2a35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>DirtyFishing — v0.1.0</title>
+<title>DirtyFishing — v0.2.0</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#0e2a35;overflow:hidden;overscroll-behavior:none;font-family:Arial,sans-serif;color:#f4ecd8}
@@ -30,11 +30,11 @@ small{line-height:1.5;max-width:340px;color:#9fc6c8}
   <strong>DIRTY FISHING</strong>
   <div id="bar"><div id="fill"></div></div>
   <span id="progress">Загрузка…</span>
-  <small>Морская свалка, 1 на 1 против бота. Тяни лодку за корпус, оттяни метку у лодки и отпусти — снаряд летит в обратную сторону.</small>
+  <small>Морская свалка, 1 на 1 против бота. Тяни лодку за корпус. Зажми метку у лодки, проведи палец к цели и отпусти. Вернёшь палец к лодке — броска не будет.</small>
 </div>
 <div id="rotate"><strong>Поверни телефон вертикально</strong></div>
 <script>
-var buildUrl = "Build-v0.1.0-700e128";
+var buildUrl = "Build-v0.2.0-80d4ae5";
 var canvas = document.getElementById('unity-canvas'), status = document.getElementById('progress'), fill = document.getElementById('fill');
 var config = {
   dataUrl: buildUrl + "/WebGL.data.unityweb",
@@ -43,7 +43,7 @@ var config = {
   streamingAssetsUrl: "StreamingAssets",
   companyName: "DefaultCompany",
   productName: "DirtyFishing",
-  productVersion: "0.1.0",
+  productVersion: "0.2.0",
   autoSyncPersistentDataPath: true,   // match reports and PlayerPrefs go to IndexedDB on their own
   // phones report 3x; 2x keeps the text sharp at a third less fill cost
   devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
