@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14171f">
-<title>Замах — v0.1.0</title>
+<title>Замах — v0.2.0</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#14171f;overflow:hidden;overscroll-behavior:none;font-family:Arial,sans-serif;color:#fff}
@@ -28,7 +28,7 @@ button{min-height:48px;padding:12px 22px;border:0;border-radius:8px;background:#
   <small>Файтинг на решениях, 1 на 1. Каждый удар начинается с долгого замаха, отменить его нельзя. Бей, когда у соперника нет нужного ответа.</small>
 </div>
 <script>
-var buildUrl = "Build-v0.1.0-12250037";
+var buildUrl = "Build-v0.2.0-12250236";
 var canvas = document.getElementById('unity-canvas'), status_ = document.getElementById('progress'), fill = document.getElementById('fill');
 var config = {
   dataUrl: buildUrl + "/WebGL.data.unityweb",
@@ -37,7 +37,7 @@ var config = {
   streamingAssetsUrl: "StreamingAssets",
   companyName: "DefaultCompany",
   productName: "Zamah",
-  productVersion: "0.1.0"
+  productVersion: "0.2.0"
 };
 // До 2x Unity сама следит за масштабом (зум, другой монитор). Фиксируем только на экранах плотнее 2x, чтобы не перегружать телефон.
 if (window.devicePixelRatio > 2) config.devicePixelRatio = 2;
