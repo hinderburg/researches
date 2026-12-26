@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14171f">
+<title>Замах 2: голодная тень — v2.0.0</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#14171f;overflow:hidden;overscroll-behavior:none;font-family:Arial,sans-serif;color:#fff}
+body{display:flex;justify-content:center;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#wrap{height:100%;width:min(100%,56.25dvh);position:relative}
+canvas{width:100%;height:100%;touch-action:none;display:block;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#14171f;text-align:center;padding:24px}
+#load strong{font-size:34px}
+#bar{width:220px;height:8px;border-radius:4px;background:#2b3247;overflow:hidden}
+#fill{height:100%;width:0;background:#33b266;transition:width .2s}
+small{line-height:1.5;max-width:340px;color:#a5adc2;font-size:14px}
+button{min-height:48px;padding:12px 22px;border:0;border-radius:8px;background:#33b266;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="unity-canvas" tabindex="0" aria-label="Замах 2: голодная тень"></canvas></div>
+<div id="load">
+  <strong>Замах 2: голодная тень</strong>
+  <div id="bar"><div id="fill"></div></div>
+  <span id="progress">Загрузка…</span>
+  <small>Файтинг на решениях, 1 на 1. Тащи приём на арену: боец побежит туда и ударит. Попадания откармливают твою тень. Когда она проголодается, выбей в неё соперника.</small>
+</div>
+<script>
+var buildUrl = "Build-v2.0.0-12260426";
+var canvas = document.getElementById('unity-canvas'), status_ = document.getElementById('progress'), fill = document.getElementById('fill');
+var config = {
+  dataUrl: buildUrl + "/WebGL.data.unityweb",
+  frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb",
+  codeUrl: buildUrl + "/WebGL.wasm.unityweb",
+  streamingAssetsUrl: "StreamingAssets",
+  companyName: "DefaultCompany",
+  productName: "Zamah",
+  productVersion: "2.0.0"
+};
+// До 2x Unity сама следит за масштабом (зум, другой монитор). Фиксируем только на экранах плотнее 2x, чтобы не перегружать телефон.
+if (window.devicePixelRatio > 2) config.devicePixelRatio = 2;
+var script = document.createElement('script');
+script.src = buildUrl + "/WebGL.loader.js";
+script.onload = function () {
+  createUnityInstance(canvas, config, function (p) {
+    status_.textContent = 'Загрузка ' + Math.round(p * 100) + '%';
+    fill.style.width = Math.round(p * 100) + '%';
+  }).then(function () {
+    document.getElementById('load').remove();
+    canvas.focus();
+  }).catch(function (e) {
+    status_.textContent = 'Не удалось запустить игру.';
+    var retry = document.createElement('button');
+    retry.textContent = 'Обновить';
+    retry.onclick = function () { location.reload(); };
+    document.getElementById('load').appendChild(retry);
+    console.error(e);
+  });
+};
+script.onerror = function () { status_.textContent = 'Проверь соединение и обнови страницу.'; };
+document.body.appendChild(script);
+</script>
+</body>
+</html>
