@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14171f">
-<title>Замах 3: ритм — v3.2.0</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Замах 3: ритм — v3.2.1</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#14171f;overflow:hidden;overscroll-behavior:none;font-family:Arial,sans-serif;color:#fff}
 body{display:flex;justify-content:center;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #wrap{height:100%;width:min(100%,222dvh);position:relative}
 canvas{width:100%;height:100%;touch-action:none;display:block;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#14171f;text-align:center;padding:24px}
+#load{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#14171f;text-align:center;padding:24px}
+#play{min-width:220px;min-height:64px;font-size:24px}
 #load strong{font-size:34px}
 #bar{width:220px;height:8px;border-radius:4px;background:#2b3247;overflow:hidden}
 #fill{height:100%;width:0;background:#33b266;transition:width .2s}
@@ -31,7 +35,7 @@ button{min-height:48px;padding:12px 22px;border:0;border-radius:8px;background:#
   <small>Ритм-файтинг на решениях. Справа три кнопки удара, слева щит. Тапни, и контур сам дойдёт до бойца в ритм.</small>
 </div>
 <script>
-var buildUrl = "Build-v3.2.0-12272029";
+var buildUrl = "Build-v3.2.1-12272038";
 var canvas = document.getElementById('unity-canvas'), status_ = document.getElementById('progress'), fill = document.getElementById('fill');
 var config = {
   dataUrl: buildUrl + "/WebGL.data.unityweb",
@@ -40,20 +44,40 @@ var config = {
   streamingAssetsUrl: "StreamingAssets",
   companyName: "DefaultCompany",
   productName: "Zamah",
-  productVersion: "3.2.0"
+  productVersion: "3.2.1"
 };
 // До 2x Unity сама следит за масштабом (зум, другой монитор). Фиксируем только на экранах плотнее 2x, чтобы не перегружать телефон.
 if (window.devicePixelRatio > 2) config.devicePixelRatio = 2;
+// Весь экран браузер разрешает только по нажатию, поэтому игра открывается кнопкой «Играть».
+var root = document.documentElement, ask = root.requestFullscreen || root.webkitRequestFullscreen;
+function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function goFull() {
+  if (!ask || isFull()) return;
+  Promise.resolve(ask.call(root, { navigationUI: "hide" })).then(function () {
+    if (screen.orientation && screen.orientation.lock) return screen.orientation.lock("landscape"); // телефон сам повернёт картинку
+  }).catch(function () {}); // отказ не мешает играть в окне
+}
+function ready() {
+  var load = document.getElementById("load"), play = document.createElement("button");
+  document.getElementById("bar").remove(); status_.remove();
+  play.id = "play"; play.textContent = "Играть"; load.insertBefore(play, load.querySelector("small"));
+  if (!ask && !navigator.standalone && /iPhone|iPod/.test(navigator.userAgent)) {
+    var tip = document.createElement("small"); tip.textContent = "Чтобы играть на весь экран на iPhone: «Поделиться» → «На экран „Домой“»."; load.appendChild(tip);
+  }
+  play.onclick = function () {
+    goFull(); load.remove(); canvas.focus();
+    // На телефоне из полного экрана легко выйти случайным свайпом: следующий тап возвращает. На компьютере Esc уважаем
+    document.addEventListener("pointerup", function (e) { if (e.pointerType === "touch") goFull(); }, true);
+  };
+  play.focus();
+}
 var script = document.createElement('script');
 script.src = buildUrl + "/WebGL.loader.js";
 script.onload = function () {
   createUnityInstance(canvas, config, function (p) {
     status_.textContent = 'Загрузка ' + Math.round(p * 100) + '%';
     fill.style.width = Math.round(p * 100) + '%';
-  }).then(function () {
-    document.getElementById('load').remove();
-    canvas.focus();
-  }).catch(function (e) {
+  }).then(ready).catch(function (e) {
     status_.textContent = 'Не удалось запустить игру.';
     var retry = document.createElement('button');
     retry.textContent = 'Обновить';
